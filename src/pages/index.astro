@@ -1,17 +1,26 @@
 ---
+import Navbar from "../components/Navbar.astro";
+import MainLayouts from "../layouts/MainLayouts.astro";
 
+// Server Only
+const name = 'Manuel González';
+const title = 'Astro'
 ---
+<MainLayouts title = {title} name = {name}>
+		<p>Momento actual: {new Date().toLocaleDateString()}</p>
+		<p id="current-time">Momento actual real:</p>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+		<footer>
+			year: 2022
+		</footer>
+
+		<script>
+			const currentYear: number = new Date().getFullYear();
+
+			const footer = document.querySelector('footer') as HTMLElement;
+			footer.innerText = `year: ${currentYear}`
+
+			const moment = document.querySelector('#current-time') as HTMLElement;
+			moment.innerText = `Momento actual real: ${new Date().toLocaleTimeString()}`
+		</script>
+</MainLayouts>
